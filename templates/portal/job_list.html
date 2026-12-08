@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Find jobs</h1>
+<form class="row g-2 mb-4"><div class="col-md-8"><input class="form-control" name="q" value="{{ query }}" placeholder="Search job title, company or location"></div><div class="col-auto"><button class="btn btn-primary">Search</button></div></form>
+<div class="row g-3">{% for job in jobs %}<div class="col-md-6"><div class="card p-3 h-100">
+<div class="d-flex justify-content-between"><span class="badge text-bg-primary">{{ job.job_type }}</span><small class="text-muted">{{ job.created_at|date:"d M Y" }}</small></div>
+<h2 class="h5 mt-3">{{ job.title }}</h2><p class="mb-1">{{ job.company_name }}</p><p class="text-muted small">{{ job.location }}{% if job.salary_range %} · {{ job.salary_range }}{% endif %}</p>
+<p>{{ job.description|truncatewords:24 }}</p><a href="{% url 'job_detail' job.pk %}" class="btn btn-outline-primary mt-auto">View job</a>
+</div></div>{% empty %}<p class="text-muted">No matching jobs found.</p>{% endfor %}</div>
+{% endblock %}

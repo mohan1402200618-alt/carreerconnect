@@ -1,0 +1,6 @@
+body { background: #f4f7fb; color: #243247; }
+.navbar { background: #173b70; }
+.card { border: 1px solid #e4eaf2; border-radius: 14px; box-shadow: 0 4px 16px rgba(20,45,80,.05); }
+.hero { color: white; background: linear-gradient(120deg, #174a8b, #287f9d); }
+.form-control, .form-select { border-color: #d7e0eb; padding: .65rem .75rem; }
+.preline { white-space: pre-line; }
