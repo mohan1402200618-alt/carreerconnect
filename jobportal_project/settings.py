@@ -35,6 +35,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "cloudinary_storage",
+    "cloudinary",
     "portal",
 ]
 
@@ -113,21 +115,34 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Language and timezone
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "Asia/Kolkata"
-
 USE_I18N = True
-
 USE_TZ = True
 
 # Static files
 STATIC_URL = "/static/"
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Cloudinary credentials
+CLOUDINARY_STORAGE = {
+    "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
+    "SECURE": True,
+}
+
+# File storage: Cloudinary for uploaded resumes
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.RawMediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    },
+}
 
 # Media files
 MEDIA_URL = "/media/"
-
 MEDIA_ROOT = BASE_DIR / "media"
 
 # Default primary key
@@ -135,7 +150,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Login and logout settings
 LOGIN_URL = "/login/"
-
 LOGIN_REDIRECT_URL = "/dashboard/"
-
 LOGOUT_REDIRECT_URL = "/"
