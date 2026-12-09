@@ -3,3 +3,5 @@ mysqlclient>=2.2.4
 dj-database-url
 python-dotenv
 psycopg2-binary
+cloudinary
+django-cloudinary-storage
