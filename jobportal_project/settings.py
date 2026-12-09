@@ -1,6 +1,7 @@
 import os
-import dj_database_url
 from pathlib import Path
+
+import dj_database_url
 from dotenv import load_dotenv
 
 # Base directory
@@ -9,28 +10,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables
 load_dotenv(BASE_DIR / ".env")
 
-
-# SECURITY SETTINGS
-SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-development-key")
+# Security settings
+SECRET_KEY = os.getenv(
+    "SECRET_KEY",
+    "django-insecure-local-development-only"
+)
 
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
-    "127.0.0.1,localhost,carreerconnect.onrender.com"
+    "localhost,127.0.0.1,carreerconnect.onrender.com"
 ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
     "https://carreerconnect.onrender.com",
 ]
 
-SECURE_PROXY_SSL_HEADER = (
-    "HTTP_X_FORWARDED_PROTO",
-    "https"
-)
-
-
-# INSTALLED APPLICATIONS
+# Installed applications
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -41,8 +38,7 @@ INSTALLED_APPS = [
     "portal",
 ]
 
-
-# MIDDLEWARE
+# Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -53,12 +49,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-
-# URL CONFIGURATION
+# Main URL configuration
 ROOT_URLCONF = "jobportal_project.urls"
 
-
-# TEMPLATES
+# Templates
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -75,22 +69,33 @@ TEMPLATES = [
     },
 ]
 
-
-# WSGI APPLICATION
+# WSGI
 WSGI_APPLICATION = "jobportal_project.wsgi.application"
 
+# Database
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# DATABASE CONFIGURATION
-DATABASES = {
-    "default": dj_database_url.config(
-        default=os.getenv("DATABASE_URL"),
-        conn_max_age=600,
-        ssl_require=True
-    )
-}
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME", "careerconnect_db"),
+            "USER": os.getenv("DB_USER", "postgres"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+        }
+    }
 
-
-# PASSWORD VALIDATION
+# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -106,8 +111,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# LANGUAGE AND TIME ZONE
+# Language and timezone
 LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "Asia/Kolkata"
@@ -116,18 +120,22 @@ USE_I18N = True
 
 USE_TZ = True
 
-
-# STATIC FILES
+# Static files
 STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-
-# MEDIA FILES
+# Media files
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
 
-
-# DEFAULT PRIMARY KEY
+# Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Login and logout settings
+LOGIN_URL = "/login/"
+
+LOGIN_REDIRECT_URL = "/dashboard/"
+
+LOGOUT_REDIRECT_URL = "/"
