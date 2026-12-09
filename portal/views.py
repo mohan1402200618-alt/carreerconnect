@@ -1,12 +1,21 @@
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 
 from .decorators import role_required
 from .forms import StyledRegisterForm, StyledJobForm, StyledApplicationForm
 from .models import UserProfile, Job, Application
+
+
+class CareerConnectLoginView(LoginView):
+    template_name = "registration/login.html"
+
+    def get_success_url(self):
+        return reverse("dashboard")
 
 
 def home(request):
@@ -17,7 +26,6 @@ def home(request):
 def register(request):
     if request.method == "POST":
         form = StyledRegisterForm(request.POST)
-
         if form.is_valid():
             user = form.save()
             UserProfile.objects.create(
@@ -42,18 +50,21 @@ def dashboard(request):
 
     if profile.role == "employer":
         jobs = Job.objects.filter(employer=request.user)
-        applications = Application.objects.filter(job__employer=request.user)
-
-        return render(request, "portal/employer_dashboard.html", {
-            "jobs": jobs,
-            "applications": applications,
-        })
+        applications = Application.objects.filter(
+            job__employer=request.user
+        )
+        return render(
+            request,
+            "portal/employer_dashboard.html",
+            {"jobs": jobs, "applications": applications}
+        )
 
     applications = Application.objects.filter(applicant=request.user)
-
-    return render(request, "portal/applicant_dashboard.html", {
-        "applications": applications,
-    })
+    return render(
+        request,
+        "portal/applicant_dashboard.html",
+        {"applications": applications}
+    )
 
 
 def job_list(request):
@@ -65,10 +76,9 @@ def job_list(request):
 
     if query:
         jobs = jobs.filter(
-            Q(title__icontains=query) |
-            Q(company_name__icontains=query) |
-            Q(location__icontains=query) |
-            Q(description__icontains=query)
+            Q(title__icontains=query)
+            | Q(company_name__icontains=query)
+            | Q(description__icontains=query)
         )
 
     if location:
@@ -77,13 +87,17 @@ def job_list(request):
     if job_type in dict(Job.JOB_TYPES):
         jobs = jobs.filter(job_type=job_type)
 
-    return render(request, "portal/job_list.html", {
-        "jobs": jobs,
-        "query": query,
-        "location": location,
-        "job_type": job_type,
-        "job_types": Job.JOB_TYPES,
-    })
+    return render(
+        request,
+        "portal/job_list.html",
+        {
+            "jobs": jobs,
+            "query": query,
+            "location": location,
+            "job_type": job_type,
+            "job_types": Job.JOB_TYPES
+        }
+    )
 
 
 def job_detail(request, pk):
@@ -96,10 +110,14 @@ def job_detail(request, pk):
             applicant=request.user
         ).exists()
 
-    return render(request, "portal/job_detail.html", {
-        "job": job,
-        "already_applied": already_applied,
-    })
+    return render(
+        request,
+        "portal/job_detail.html",
+        {
+            "job": job,
+            "already_applied": already_applied
+        }
+    )
 
 
 @login_required
@@ -112,22 +130,26 @@ def job_create(request):
             job = form.save(commit=False)
             job.employer = request.user
             job.save()
-
             messages.success(request, "Job posted successfully!")
             return redirect("dashboard")
     else:
         form = StyledJobForm()
 
-    return render(request, "portal/form.html", {
-        "form": form,
-        "title": "Post a Job",
-    })
+    return render(
+        request,
+        "portal/form.html",
+        {"form": form, "title": "Post a Job"}
+    )
 
 
 @login_required
 @role_required("employer")
 def job_edit(request, pk):
-    job = get_object_or_404(Job, pk=pk, employer=request.user)
+    job = get_object_or_404(
+        Job,
+        pk=pk,
+        employer=request.user
+    )
 
     if request.method == "POST":
         form = StyledJobForm(request.POST, instance=job)
@@ -139,25 +161,32 @@ def job_edit(request, pk):
     else:
         form = StyledJobForm(instance=job)
 
-    return render(request, "portal/form.html", {
-        "form": form,
-        "title": "Edit Job",
-    })
+    return render(
+        request,
+        "portal/form.html",
+        {"form": form, "title": "Edit Job"}
+    )
 
 
 @login_required
 @role_required("employer")
 def job_delete(request, pk):
-    job = get_object_or_404(Job, pk=pk, employer=request.user)
+    job = get_object_or_404(
+        Job,
+        pk=pk,
+        employer=request.user
+    )
 
     if request.method == "POST":
         job.delete()
         messages.success(request, "Job deleted successfully!")
         return redirect("dashboard")
 
-    return render(request, "portal/confirm_delete.html", {
-        "job": job,
-    })
+    return render(
+        request,
+        "portal/confirm_delete.html",
+        {"job": job}
+    )
 
 
 @login_required
@@ -169,7 +198,10 @@ def apply_job(request, pk):
         job=job,
         applicant=request.user
     ).exists():
-        messages.warning(request, "You have already applied for this job.")
+        messages.warning(
+            request,
+            "You have already applied for this job."
+        )
         return redirect("job_detail", pk=pk)
 
     form = StyledApplicationForm(
@@ -183,14 +215,20 @@ def apply_job(request, pk):
             application.job = job
             application.applicant = request.user
             application.save()
-
-            messages.success(request, "Application submitted successfully!")
+            messages.success(
+                request,
+                "Application submitted successfully!"
+            )
             return redirect("dashboard")
 
-    return render(request, "portal/form.html", {
-        "form": form,
-        "title": f"Apply for {job.title}",
-    })
+    return render(
+        request,
+        "portal/form.html",
+        {
+            "form": form,
+            "title": f"Apply for {job.title}"
+        }
+    )
 
 
 @login_required
@@ -204,12 +242,14 @@ def update_application_status(request, pk):
 
     if request.method == "POST":
         new_status = request.POST.get("status")
-
         valid_statuses = dict(Application.STATUS_CHOICES)
 
         if new_status in valid_statuses:
             application.status = new_status
             application.save()
-            messages.success(request, "Application status updated.")
+            messages.success(
+                request,
+                "Application status updated."
+            )
 
     return redirect("dashboard")
