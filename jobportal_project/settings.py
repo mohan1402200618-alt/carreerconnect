@@ -1,24 +1,36 @@
-import dj_database_url
 import os
+import dj_database_url
 from pathlib import Path
 from dotenv import load_dotenv
 
 # Base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load .env from the main project folder
+# Load environment variables
 load_dotenv(BASE_DIR / ".env")
 
-# Security settings
-SECRET_KEY = os.getenv("SECRET_KEY", "")
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+
+# SECURITY SETTINGS
+SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-development-key")
+
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = os.getenv(
     "ALLOWED_HOSTS",
-    "127.0.0.1,localhost"
+    "127.0.0.1,localhost,carreerconnect.onrender.com"
 ).split(",")
 
-# Installed applications
+CSRF_TRUSTED_ORIGINS = [
+    "https://carreerconnect.onrender.com",
+]
+
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https"
+)
+
+
+# INSTALLED APPLICATIONS
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -29,7 +41,8 @@ INSTALLED_APPS = [
     "portal",
 ]
 
-# Middleware
+
+# MIDDLEWARE
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -40,10 +53,12 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# Main URL configuration
+
+# URL CONFIGURATION
 ROOT_URLCONF = "jobportal_project.urls"
 
-# Templates
+
+# TEMPLATES
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -60,10 +75,12 @@ TEMPLATES = [
     },
 ]
 
-# WSGI application
+
+# WSGI APPLICATION
 WSGI_APPLICATION = "jobportal_project.wsgi.application"
 
-# PostgreSQL database
+
+# DATABASE CONFIGURATION
 DATABASES = {
     "default": dj_database_url.config(
         default=os.getenv("DATABASE_URL"),
@@ -72,7 +89,8 @@ DATABASES = {
     )
 }
 
-# Password validation
+
+# PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -88,20 +106,28 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Language and time zone
+
+# LANGUAGE AND TIME ZONE
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
+
 USE_TZ = True
 
-# Static files
-STATIC_URL = "static/"
+
+# STATIC FILES
+STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Media files
+
+# MEDIA FILES
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
-# Default primary key
+
+# DEFAULT PRIMARY KEY
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
