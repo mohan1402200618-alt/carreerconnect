@@ -2,104 +2,252 @@
 
 {% block content %}
 
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-    <div>
-        <h1 class="h3">Employer dashboard</h1>
-        <p class="text-muted mb-0">Manage your job listings and applications.</p>
+<div class="container-fluid py-4 employer-dashboard">
+
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <p class="text-primary fw-semibold mb-1">EMPLOYER PORTAL</p>
+            <h2 class="fw-bold mb-1">My Dashboard</h2>
+            <p class="text-muted mb-0">
+                Manage your job listings and connect with talented applicants.
+            </p>
+        </div>
+
+        <a class="btn btn-primary px-4 py-2"
+           href="{% url 'job_create' %}">
+            + Post a Job
+        </a>
     </div>
-    <a class="btn btn-primary" href="{% url 'job_create' %}">+ Post a job</a>
-</div>
 
-<h2 class="h5 mb-3">Your job listings</h2>
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
 
-<div class="card mb-4">
-    <div class="table-responsive">
-        <table class="table mb-0">
-            <thead>
-                <tr>
-                    <th>Job</th>
-                    <th>Location</th>
-                    <th>Applications</th>
-                    <th>Open</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for job in jobs %}
-                <tr>
-                    <td>{{ job.title }}</td>
-                    <td>{{ job.location }}</td>
-                    <td>{{ job.applications.count }}</td>
-                    <td>{{ job.is_open|yesno:"Yes,No" }}</td>
-                    <td>
-                        <a href="{% url 'job_edit' job.pk %}">Edit</a> ·
-                        <a class="text-danger" href="{% url 'job_delete' job.pk %}">Delete</a>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="5" class="p-3 text-muted">You have not posted any jobs yet.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="col-md-4">
+            <div class="emp-stat-card">
+                <div class="emp-stat-icon">💼</div>
+                <p>Total Job Listings</p>
+                <h3>{{ jobs|length }}</h3>
+                <small>Jobs posted by you</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="emp-stat-card">
+                <div class="emp-stat-icon">📄</div>
+                <p>Total Applications</p>
+                <h3>{{ applications|length }}</h3>
+                <small>Applications received</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="emp-stat-card">
+                <div class="emp-stat-icon">🚀</div>
+                <p>Recruitment</p>
+                <h3>Manage</h3>
+                <small>Find your next great candidate</small>
+            </div>
+        </div>
+
     </div>
-</div>
 
-<h2 class="h5 mb-3">Recent applications</h2>
+    <!-- Your Job Listings -->
+    <div class="emp-content-card mb-4">
 
-<div class="card">
-    <div class="table-responsive">
-        <table class="table mb-0">
-            <thead>
-                <tr>
-                    <th>Applicant</th>
-                    <th>Job</th>
-                    <th>Cover note</th>
-                    <th>Resume</th>
-                    <th>Status</th>
-                    <th>Update</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for app in applications %}
-                <tr>
-                    <td>{{ app.applicant.username }}</td>
-                    <td>{{ app.job.title }}</td>
-                    <td>{{ app.cover_note|default:"-"|truncatewords:12 }}</td>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <h5 class="fw-bold mb-1">Your Job Listings</h5>
+                <p class="text-muted small mb-0">
+                    Manage your published opportunities.
+                </p>
+            </div>
 
-                    <td>
-                        {% if app.resume %}
-                            <a href="{{ app.resume.url }}" target="_blank" rel="noopener">View Resume</a>
-                        {% else %}
-                            <span class="text-muted">Not uploaded</span>
-                        {% endif %}
-                    </td>
+            <span class="emp-count">
+                {{ jobs|length }} Jobs
+            </span>
+        </div>
 
-                    <td>{{ app.status }}</td>
+        <div class="table-responsive">
+            <table class="table emp-table align-middle mb-0">
 
-                    <td>
-                        <form method="post" action="{% url 'update_application_status' app.pk %}" class="d-flex gap-1">
-                            {% csrf_token %}
-                            <select name="status" class="form-select form-select-sm">
-                                {% for value,label in app.STATUS_CHOICES %}
-                                <option value="{{ value }}" {% if app.status == value %}selected{% endif %}>
-                                    {{ label }}
-                                </option>
-                                {% endfor %}
-                            </select>
-                            <button class="btn btn-sm btn-outline-primary">Save</button>
-                        </form>
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="6" class="p-3 text-muted">No applications received yet.</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                <thead>
+                    <tr>
+                        <th>Job Position</th>
+                        <th>Location</th>
+                        <th>Applications</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ job.title }}
+                        </td>
+
+                        <td>{{ job.location }}</td>
+
+                        <td>
+                            <span class="emp-count">
+                                {{ job.applications.count }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if job.is_open %}
+                                <span class="emp-status-open">Open</span>
+                            {% else %}
+                                <span class="emp-status-closed">Closed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-3">
+                                <a href="{% url 'job_edit' job.pk %}"
+                                   class="text-primary fw-semibold text-decoration-none">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'job_delete' job.pk %}"
+                                   class="text-danger fw-semibold text-decoration-none">
+                                    Delete
+                                </a>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5">
+                            <h6 class="fw-bold">No jobs posted yet</h6>
+                            <p class="text-muted mb-3">
+                                Create your first job listing to start receiving applications.
+                            </p>
+                            <a href="{% url 'job_create' %}" class="btn btn-primary">
+                                Post Your First Job
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
     </div>
+
+    <!-- Recent Applications -->
+    <div class="emp-content-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <h5 class="fw-bold mb-1">Recent Applications</h5>
+                <p class="text-muted small mb-0">
+                    Review applicants and update their application status.
+                </p>
+            </div>
+
+            <span class="emp-count">
+                {{ applications|length }} Applications
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table emp-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Job Position</th>
+                        <th>Cover Note</th>
+                        <th>Resume</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ app.applicant.username }}
+                        </td>
+
+                        <td>{{ app.job.title }}</td>
+
+                        <td>
+                            {{ app.cover_note|default:"-"|truncatewords:12 }}
+                        </td>
+
+                        <td>
+                            {% if app.resume %}
+                                <a href="{{ app.resume.url }}"
+                                   target="_blank"
+                                   rel="noopener"
+                                   class="text-primary fw-semibold text-decoration-none">
+                                    View Resume
+                                </a>
+                            {% else %}
+                                <span class="text-muted">Not uploaded</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="emp-application-status">
+                                {{ app.status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <form method="post"
+                                  action="{% url 'update_application_status' app.pk %}"
+                                  class="d-flex gap-2">
+
+                                {% csrf_token %}
+
+                                <select name="status"
+                                        class="form-select form-select-sm">
+                                    {% for value,label in app.STATUS_CHOICES %}
+                                    <option value="{{ value }}"
+                                        {% if app.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-primary">
+                                    Save
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <h6 class="fw-bold">No applications received yet</h6>
+                            <p class="text-muted mb-0">
+                                Applications will appear here when candidates apply for your jobs.
+                            </p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
 </div>
 
 {% endblock %}

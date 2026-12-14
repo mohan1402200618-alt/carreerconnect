@@ -1,8 +1,128 @@
 {% extends "base.html" %}
+
 {% block content %}
-<h1 class="h3">Applicant dashboard</h1><p class="text-muted">Track the jobs you have applied for.</p>
-<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Job</th><th>Company</th><th>Applied on</th><th>Status</th></tr></thead><tbody>
-{% for app in applications %}<tr><td>{{ app.job.title }}</td><td>{{ app.job.company_name }}</td><td>{{ app.applied_at|date:"d M Y" }}</td><td>{{ app.status }}</td></tr>
-{% empty %}<tr><td colspan="4" class="p-4 text-muted">You have not applied for any jobs. <a href="{% url 'job_list' %}">Browse jobs</a>.</td></tr>{% endfor %}
-</tbody></table></div></div>
+
+<div class="container-fluid py-4 applicant-dashboard">
+
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <p class="text-primary fw-semibold mb-1">APPLICANT PORTAL</p>
+            <h2 class="fw-bold mb-1">My Dashboard</h2>
+            <p class="text-muted mb-0">
+                Track your job applications and career opportunities.
+            </p>
+        </div>
+
+        <a href="{% url 'job_list' %}" class="btn btn-primary px-4 py-2">
+            Browse Jobs
+        </a>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="app-stat-card">
+                <div class="app-stat-icon">📄</div>
+                <p>Total Applications</p>
+                <h3>{{ applications|length }}</h3>
+                <small>Jobs you have applied for</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="app-stat-card">
+                <div class="app-stat-icon">📅</div>
+                <p>Latest Application</p>
+                <h3>
+                    {% if applications %}
+                        {{ applications.0.applied_at|date:"d M Y" }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </h3>
+                <small>Your most recent application date</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="app-stat-card">
+                <div class="app-stat-icon">💼</div>
+                <p>Career Opportunities</p>
+                <h3>Explore</h3>
+                <small>Discover your next opportunity</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Applications -->
+    <div class="app-content-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+                <h5 class="fw-bold mb-1">Recent Applications</h5>
+                <p class="text-muted small mb-0">
+                    Keep track of your application progress.
+                </p>
+            </div>
+
+            <span class="application-count">
+                {{ applications|length }} Applications
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table applicant-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Job Position</th>
+                        <th>Company</th>
+                        <th>Applied Date</th>
+                        <th>Application Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for app in applications %}
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ app.job.title }}
+                        </td>
+
+                        <td>{{ app.job.company_name }}</td>
+
+                        <td>{{ app.applied_at|date:"d M Y" }}</td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ app.status }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <h6 class="fw-bold">No applications yet</h6>
+                            <p class="text-muted mb-3">
+                                Start exploring jobs and apply for your first opportunity.
+                            </p>
+                            <a href="{% url 'job_list' %}" class="btn btn-primary">
+                                Explore Jobs
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

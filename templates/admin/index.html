@@ -1,0 +1,264 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block content %}
+<div class="cc-dashboard">
+
+    <!-- Welcome Section -->
+    <div class="cc-welcome">
+        <div>
+            <h1>Welcome to CareerConnect</h1>
+            <p>Platform overview and administration dashboard.</p>
+        </div>
+        <div class="cc-date">Admin Dashboard</div>
+    </div>
+
+    <!-- Main Statistics -->
+    <div class="cc-stats">
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">USERS</div>
+            <div class="cc-stat-label">Total Users</div>
+            <div class="cc-stat-value">{{ total_users }}</div>
+        </div>
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">AP</div>
+            <div class="cc-stat-label">Applicants</div>
+            <div class="cc-stat-value">{{ total_applicants }}</div>
+        </div>
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">EMP</div>
+            <div class="cc-stat-label">Employers</div>
+            <div class="cc-stat-value">{{ total_employers }}</div>
+        </div>
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">JOBS</div>
+            <div class="cc-stat-label">Total Jobs</div>
+            <div class="cc-stat-value">{{ total_jobs }}</div>
+        </div>
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">OPEN</div>
+            <div class="cc-stat-label">Open Jobs</div>
+            <div class="cc-stat-value">{{ open_jobs }}</div>
+        </div>
+
+        <div class="cc-stat-card">
+            <div class="cc-stat-icon">APPS</div>
+            <div class="cc-stat-label">Applications</div>
+            <div class="cc-stat-value">{{ total_applications }}</div>
+        </div>
+
+    </div>
+
+    <!-- Application Analytics -->
+    <div class="cc-analytics">
+
+        <div class="cc-analytics-heading">
+            <div>
+                <h2>Application Status Analytics</h2>
+                <p>Overview of applicant progress and recruitment status.</p>
+            </div>
+
+            <span class="cc-analytics-total">
+                {{ total_applications }} Total
+            </span>
+        </div>
+
+        <!-- Status Cards -->
+        <div class="cc-status-grid">
+
+            <div class="cc-status-card submitted">
+                <div class="cc-status-top">
+                    <span>Submitted</span>
+                    <span class="cc-status-dot"></span>
+                </div>
+
+                <div class="cc-status-number">
+                    {{ submitted_count }}
+                </div>
+
+                <div class="cc-status-description">
+                    Applications received
+                </div>
+            </div>
+
+            <div class="cc-status-card review">
+                <div class="cc-status-top">
+                    <span>Under Review</span>
+                    <span class="cc-status-dot"></span>
+                </div>
+
+                <div class="cc-status-number">
+                    {{ review_count }}
+                </div>
+
+                <div class="cc-status-description">
+                    Applications being reviewed
+                </div>
+            </div>
+
+            <div class="cc-status-card shortlisted">
+                <div class="cc-status-top">
+                    <span>Shortlisted</span>
+                    <span class="cc-status-dot"></span>
+                </div>
+
+                <div class="cc-status-number">
+                    {{ shortlisted_count }}
+                </div>
+
+                <div class="cc-status-description">
+                    Selected for next stage
+                </div>
+            </div>
+
+            <div class="cc-status-card rejected">
+                <div class="cc-status-top">
+                    <span>Not Selected</span>
+                    <span class="cc-status-dot"></span>
+                </div>
+
+                <div class="cc-status-number">
+                    {{ rejected_count }}
+                </div>
+
+                <div class="cc-status-description">
+                    Applications not selected
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Application Chart -->
+        <div class="cc-chart-card">
+
+            <div class="cc-chart-heading">
+                <h3>Application Distribution</h3>
+                <p>Applications grouped by their current status.</p>
+            </div>
+
+            {% with total=total_applications %}
+
+            <!-- Submitted -->
+            <div class="cc-chart-row">
+                <div class="cc-chart-label">
+                    <span>Submitted</span>
+                    <strong>{{ submitted_count }}</strong>
+                </div>
+
+                <div class="cc-chart-track">
+                    <div class="cc-chart-bar bar-submitted"
+                         style="width: {% if total %}{% widthratio submitted_count total 100 %}{% else %}0{% endif %}%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Under Review -->
+            <div class="cc-chart-row">
+                <div class="cc-chart-label">
+                    <span>Under Review</span>
+                    <strong>{{ review_count }}</strong>
+                </div>
+
+                <div class="cc-chart-track">
+                    <div class="cc-chart-bar bar-review"
+                         style="width: {% if total %}{% widthratio review_count total 100 %}{% else %}0{% endif %}%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shortlisted -->
+            <div class="cc-chart-row">
+                <div class="cc-chart-label">
+                    <span>Shortlisted</span>
+                    <strong>{{ shortlisted_count }}</strong>
+                </div>
+
+                <div class="cc-chart-track">
+                    <div class="cc-chart-bar bar-shortlisted"
+                         style="width: {% if total %}{% widthratio shortlisted_count total 100 %}{% else %}0{% endif %}%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Not Selected -->
+            <div class="cc-chart-row">
+                <div class="cc-chart-label">
+                    <span>Not Selected</span>
+                    <strong>{{ rejected_count }}</strong>
+                </div>
+
+                <div class="cc-chart-track">
+                    <div class="cc-chart-bar bar-rejected"
+                         style="width: {% if total %}{% widthratio rejected_count total 100 %}{% else %}0{% endif %}%;">
+                    </div>
+                </div>
+            </div>
+
+            {% endwith %}
+
+        </div>
+
+    </div>
+
+    <!-- Management Center -->
+    <div class="cc-admin-section">
+        <h2>Management Center</h2>
+        <p>Manage your CareerConnect platform using the sections below.</p>
+    </div>
+
+    {% if app_list %}
+        {% for app in app_list %}
+
+            <div class="module">
+                <table>
+                    <caption>{{ app.name }}</caption>
+
+                    {% for model in app.models %}
+                        <tr>
+                            <th scope="row">
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}">
+                                        {{ model.name }}
+                                    </a>
+                                {% else %}
+                                    {{ model.name }}
+                                {% endif %}
+                            </th>
+
+                            <td>
+                                {% if model.add_url %}
+                                    <a href="{{ model.add_url }}"
+                                       class="addlink">
+                                        Add
+                                    </a>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if model.admin_url %}
+                                    <a href="{{ model.admin_url }}"
+                                       class="changelink">
+                                        View / Change
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+
+        {% endfor %}
+    {% else %}
+
+        <p>No administration permissions available.</p>
+
+    {% endif %}
+
+</div>
+{% endblock %}

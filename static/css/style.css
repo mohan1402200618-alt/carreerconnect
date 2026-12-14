@@ -98,3 +98,458 @@ footer {
         font-size: 30px;
     }
 }
+/* =====================================
+   APPLICANT DASHBOARD - CORPORATE DESIGN
+===================================== */
+
+.applicant-dashboard {
+    color: #1e293b;
+}
+
+/* Dashboard statistics */
+
+.app-stat-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+
+.app-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(15, 23, 42, 0.08);
+}
+
+.app-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.app-stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.app-stat-card h3 {
+    color: #14213d;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.app-stat-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Applications content card */
+
+.app-content-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Application count */
+
+.application-count {
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+/* Applicant table */
+
+.applicant-table {
+    min-width: 650px;
+}
+
+.applicant-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 16px;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.applicant-table tbody td {
+    color: #475569;
+    font-size: 14px;
+    padding: 18px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.applicant-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.applicant-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Application status */
+
+.status-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .applicant-dashboard {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .app-content-card {
+        padding: 16px;
+    }
+
+    .app-stat-card {
+        padding: 19px;
+    }
+
+    .applicant-dashboard h2 {
+        font-size: 24px;
+    }
+/* =====================================
+   APPLICANT DASHBOARD - CORPORATE DESIGN
+===================================== */
+
+.applicant-dashboard {
+    color: #1e293b;
+}
+
+/* Dashboard statistics */
+
+.app-stat-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+
+.app-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(15, 23, 42, 0.08);
+}
+
+.app-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.app-stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.app-stat-card h3 {
+    color: #14213d;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.app-stat-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Applications content card */
+
+.app-content-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Application count */
+
+.application-count {
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+/* Applicant table */
+
+.applicant-table {
+    min-width: 650px;
+}
+
+.applicant-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 16px;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.applicant-table tbody td {
+    color: #475569;
+    font-size: 14px;
+    padding: 18px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.applicant-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.applicant-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Application status */
+
+.status-badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .applicant-dashboard {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .app-content-card {
+        padding: 16px;
+    }
+
+    .app-stat-card {
+        padding: 19px;
+    }
+
+    .applicant-dashboard h2 {
+        font-size: 24px;
+    }
+}
+/* =====================================
+   EMPLOYER DASHBOARD - CORPORATE DESIGN
+===================================== */
+
+.employer-dashboard {
+    color: #1e293b;
+}
+
+/* Statistics cards */
+
+.emp-stat-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 24px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+}
+
+.emp-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(15, 23, 42, 0.08);
+}
+
+.emp-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.emp-stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.emp-stat-card h3 {
+    color: #14213d;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.emp-stat-card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Content cards */
+
+.emp-content-card {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Count labels */
+
+.emp-count {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+/* Tables */
+
+.emp-table {
+    min-width: 750px;
+}
+
+.emp-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 16px;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.emp-table tbody td {
+    color: #475569;
+    font-size: 13px;
+    padding: 17px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.emp-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.emp-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Job status */
+
+.emp-status-open {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.emp-status-closed {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Application status */
+
+.emp-application-status {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Status form */
+
+.emp-table .form-select {
+    min-width: 105px;
+    padding: 6px 25px 6px 9px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    .employer-dashboard {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .emp-content-card {
+        padding: 16px;
+    }
+
+    .emp-stat-card {
+        padding: 19px;
+    }
+
+    .employer-dashboard h2 {
+        font-size: 24px;
+    }
+}
